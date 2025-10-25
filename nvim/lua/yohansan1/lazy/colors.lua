@@ -13,19 +13,20 @@ local function ColorMyPencils(color)
 		blue = "#9ad3db",
 		yellow = "#c0b627",
 	}
+
 	vim.api.nvim_set_hl(0, "YankHighlight", { bg = colors.darkerpink, fg = colors.base })
+
 	vim.api.nvim_create_autocmd("TextYankPost", {
 		pattern = "*",
 		callback = function()
 			vim.highlight.on_yank({
 				higroup = "YankHighlight",
-				timeout = 150,
+				timeout = 200,
 			})
 		end,
 	})
 
 	local highlights = {
-
 		-- Base
 		CursorLineNr = { fg = colors.base, bg = colors.darkpink },
 		ColorColumn = { bg = colors.darkpink },

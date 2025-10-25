@@ -54,3 +54,5 @@ vim.g.loaded_node_provider = 0
 vim.g.netrw_browse_split = 0
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25
+
+vim.cmd([[source ~/.config/nvim/lua/yohansan1/lazy/colors.lua]])
