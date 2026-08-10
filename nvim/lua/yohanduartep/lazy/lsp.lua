@@ -50,7 +50,6 @@ return {
 				["<C-Space>"] = cmp.mapping.complete(),
 			}),
 			sources = cmp.config.sources({
-				{ name = "copilot", group_index = 2 },
 				{ name = "nvim_lsp" },
 				{ name = "luasnip" },
 			}, { { name = "buffer" } }),
@@ -123,7 +122,7 @@ return {
 		-- JDTLS setup (Java)
 		local home = os.getenv("HOME")
 		local jdtls_path = home .. "/.local/share/nvim/mason/packages/jdtls"
-		local launcher_jar = jdtls_path .. "/plugins/org.eclipse.equinox.launcher_1.6.400.v20210924-0641.jar"
+		local launcher_jar = vim.fn.glob(jdtls_path .. "/plugins/org.eclipse.equinox.launcher_*.jar")
 		local workspace_dir = home .. "/.local/share/eclipse-workspace"
 		local config_dir = jdtls_path .. "/config_linux"
 		if vim.loop.os_uname().sysname == "Darwin" then

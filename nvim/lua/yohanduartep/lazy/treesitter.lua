@@ -15,15 +15,16 @@ return {
 					"javascript",
 					"jsdoc",
 					"lua",
-					"markdown",
-					"markdown_inline",
 					"python",
 					"ruby",
 					"rust",
 					"vim",
 					"vimdoc",
 				},
-				highlight = { enable = true },
+				highlight = {
+					enable = true,
+					disable = { "markdown", "markdown_inline" },
+				},
 				indent = { enable = true },
 				auto_install = false,
 				sync_install = false,
@@ -35,7 +36,12 @@ return {
 		"nvim-treesitter/nvim-treesitter-context",
 		event = "BufReadPost",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
-		opts = { multiwindow = true },
+		opts = {
+			multiwindow = true,
+			on_attach = function(bufnr)
+				return vim.bo[bufnr].filetype ~= "markdown"
+			end,
+		},
 	},
 
 	{

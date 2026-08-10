@@ -32,5 +32,7 @@ return {
 				},
 			},
 		})
+		local map = vim.keymap.set
+		map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle NvimTree", silent = true })
 	end,
 }

@@ -90,8 +90,11 @@ return {
 		local home = os.getenv("HOME")
 		local workspace_dir = home .. "/.local/share/eclipse-workspace"
 		local jdtls_path = home .. "/.local/share/nvim/mason/packages/jdtls"
-		local launcher_jar = jdtls_path .. "/plugins/org.eclipse.equinox.launcher_1.6.400.v20210924-0641.jar"
+		local launcher_jar = vim.fn.glob(jdtls_path .. "/plugins/org.eclipse.equinox.launcher_*.jar")
 		local config_dir = jdtls_path .. "/config_linux"
+		if vim.loop.os_uname().sysname == "Darwin" then
+			config_dir = jdtls_path .. "/config_mac"
+		end
 
 		local root_files = { ".git", "pom.xml", "build.gradle" }
 		local root_dir = vim.fs.root(0, root_files)

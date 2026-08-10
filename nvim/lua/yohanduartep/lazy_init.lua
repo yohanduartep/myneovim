@@ -15,8 +15,8 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
 	spec = {
-		{ import = "yohansan1.lazy" },
-		{ import = "yohansan1.lazy.lsp" },
+		{ import = "yohanduartep.lazy" },
+		{ import = "yohanduartep.lazy.lsp" },
 	},
 	change_detection = { notify = false },
 })

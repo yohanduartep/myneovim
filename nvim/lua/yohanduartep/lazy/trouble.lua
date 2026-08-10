@@ -5,7 +5,7 @@ return {
 			require("trouble").setup({ icons = false })
 
 			local map = vim.keymap.set
-			map("n", "<leader>tt", require("trouble").toggle, { desc = "Toggle Trouble" })
+			map("n", "<leader>tT", require("trouble").toggle, { desc = "Toggle Trouble" })
 			map("n", "[t", function()
 				require("trouble").next({ skip_groups = true, jump = true })
 			end, { desc = "Next Trouble" })
